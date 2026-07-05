@@ -1,28 +1,21 @@
-[gd_scene load_steps=5 format=3 uid="uid://67ugd26xsjn1"]
+[gd_scene format=3 uid="uid://67ugd26xsjn1"]
 
 [ext_resource type="Script" uid="uid://bvlsd7ytmn5sd" path="res://src/scripts/sub_viewport.gd" id="1_ucwnr"]
-[ext_resource type="Shader" uid="uid://cluo2iesnajwe" path="res://src/shaders/hq4x.gdshader" id="1_wgx1d"]
 [ext_resource type="PackedScene" uid="uid://chqabx0t4fxgc" path="res://scenes/level.tscn" id="2_wgx1d"]
 
-[sub_resource type="ShaderMaterial" id="ShaderMaterial_na3wh"]
-shader = ExtResource("1_wgx1d")
-shader_parameter/THRESHOLD = 0.1
-shader_parameter/AA_SCALE = 10.0
-
-[node name="SubViewport" type="SubViewportContainer"]
-material = SubResource("ShaderMaterial_na3wh")
+[node name="SubViewport" type="SubViewportContainer" unique_id=1824942447]
 size_flags_vertical = 3
 mouse_filter = 2
 script = ExtResource("1_ucwnr")
 
-[node name="SubViewport" type="SubViewport" parent="."]
+[node name="SubViewport" type="SubViewport" parent="." unique_id=1123822315]
 handle_input_locally = false
 size = Vector2i(720, 1280)
 render_target_update_mode = 4
 
-[node name="Level" parent="SubViewport" instance=ExtResource("2_wgx1d")]
+[node name="Level" parent="SubViewport" unique_id=150121419 instance=ExtResource("2_wgx1d")]
 
-[node name="VisibleOnScreenNotifier" type="VisibleOnScreenNotifier2D" parent="."]
+[node name="VisibleOnScreenNotifier" type="VisibleOnScreenNotifier2D" parent="." unique_id=1007670492]
 position = Vector2(359.5, 639.5)
 scale = Vector2(27.95, 27.95)
 
