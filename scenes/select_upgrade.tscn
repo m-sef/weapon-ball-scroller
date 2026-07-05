@@ -1,0 +1,286 @@
+[gd_scene load_steps=14 format=3 uid="uid://taigvrpiyn7o"]
+
+[ext_resource type="Script" uid="uid://icolfx3mhoa8" path="res://src/scripts/select_skill_prompt.gd" id="1_dsmxy"]
+[ext_resource type="Texture2D" uid="uid://dsoolp3iij0o5" path="res://assets/textures/icons/line_cross.png" id="1_qeu1d"]
+[ext_resource type="FontFile" uid="uid://c1gesdsuyq2vg" path="res://assets/fonts/Asul-Regular.ttf" id="2_nkys5"]
+[ext_resource type="FontFile" uid="uid://bt2x26iipbuoe" path="res://assets/fonts/Asul-Bold.ttf" id="2_qeu1d"]
+[ext_resource type="Script" uid="uid://ba6y4p2t8ld81" path="res://src/scripts/upgrade_prompt.gd" id="3_31r4g"]
+[ext_resource type="Texture2D" uid="uid://xac173s0w458" path="res://assets/textures/icons/icon1.png" id="6_tik38"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_qeu1d"]
+bg_color = Color(0.0383972, 0.0383972, 0.0383971, 1)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_blend = true
+corner_radius_top_left = 4
+corner_radius_top_right = 4
+corner_radius_bottom_right = 4
+corner_radius_bottom_left = 4
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_tik38"]
+bg_color = Color(0, 0, 0, 0.784314)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_31r4g"]
+bg_color = Color(0.6, 0.6, 0.6, 0)
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_tik38"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_ochfy"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_5nrka"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_2ure2"]
+
+[node name="SelectSkillPrompt" type="Control"]
+custom_minimum_size = Vector2(0, 1280)
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+mouse_filter = 2
+script = ExtResource("1_dsmxy")
+
+[node name="ColorRect" type="ColorRect" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+color = Color(0, 0, 0, 1)
+
+[node name="Margin" type="MarginContainer" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/margin_left = 80
+theme_override_constants/margin_top = 360
+theme_override_constants/margin_right = 80
+theme_override_constants/margin_bottom = 360
+
+[node name="VBox" type="VBoxContainer" parent="Margin"]
+layout_mode = 2
+alignment = 1
+
+[node name="Label" type="Label" parent="Margin/VBox"]
+layout_mode = 2
+theme_override_fonts/font = ExtResource("2_qeu1d")
+theme_override_font_sizes/font_size = 40
+text = "Select a Skill"
+horizontal_alignment = 1
+
+[node name="HSeparator" type="HSeparator" parent="Margin/VBox"]
+layout_mode = 2
+
+[node name="Filler" type="Control" parent="Margin/VBox"]
+layout_mode = 2
+size_flags_vertical = 3
+
+[node name="Skill1" type="PanelContainer" parent="Margin/VBox"]
+layout_mode = 2
+mouse_filter = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_qeu1d")
+script = ExtResource("3_31r4g")
+
+[node name="Margin" type="MarginContainer" parent="Margin/VBox/Skill1"]
+layout_mode = 2
+theme_override_constants/margin_left = 20
+theme_override_constants/margin_top = 20
+theme_override_constants/margin_right = 20
+theme_override_constants/margin_bottom = 20
+
+[node name="HBox" type="HBoxContainer" parent="Margin/VBox/Skill1/Margin"]
+layout_mode = 2
+theme_override_constants/separation = 20
+
+[node name="Icon" type="TextureRect" parent="Margin/VBox/Skill1/Margin/HBox"]
+layout_mode = 2
+texture = ExtResource("1_qeu1d")
+expand_mode = 2
+
+[node name="VBox" type="VBoxContainer" parent="Margin/VBox/Skill1/Margin/HBox"]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="Name" type="Label" parent="Margin/VBox/Skill1/Margin/HBox/VBox"]
+layout_mode = 2
+theme_override_fonts/font = ExtResource("2_qeu1d")
+theme_override_font_sizes/font_size = 24
+text = "Skill Name"
+horizontal_alignment = 1
+
+[node name="HSeparator" type="HSeparator" parent="Margin/VBox/Skill1/Margin/HBox/VBox"]
+layout_mode = 2
+
+[node name="Description" type="Label" parent="Margin/VBox/Skill1/Margin/HBox/VBox"]
+custom_minimum_size = Vector2(0, 75)
+layout_mode = 2
+size_flags_vertical = 1
+theme_override_fonts/font = ExtResource("2_nkys5")
+theme_override_font_sizes/font_size = 18
+text = "Description"
+autowrap_mode = 3
+
+[node name="Button" type="Button" parent="Margin/VBox/Skill1"]
+layout_mode = 2
+focus_mode = 0
+theme_override_styles/disabled = SubResource("StyleBoxFlat_tik38")
+theme_override_styles/hover = SubResource("StyleBoxFlat_31r4g")
+theme_override_styles/normal = SubResource("StyleBoxEmpty_tik38")
+
+[node name="Filler2" type="Control" parent="Margin/VBox"]
+layout_mode = 2
+size_flags_vertical = 3
+
+[node name="Skill2" type="PanelContainer" parent="Margin/VBox"]
+layout_mode = 2
+mouse_filter = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_qeu1d")
+script = ExtResource("3_31r4g")
+
+[node name="Margin" type="MarginContainer" parent="Margin/VBox/Skill2"]
+layout_mode = 2
+theme_override_constants/margin_left = 20
+theme_override_constants/margin_top = 20
+theme_override_constants/margin_right = 20
+theme_override_constants/margin_bottom = 20
+
+[node name="HBox" type="HBoxContainer" parent="Margin/VBox/Skill2/Margin"]
+layout_mode = 2
+theme_override_constants/separation = 20
+
+[node name="Icon" type="TextureRect" parent="Margin/VBox/Skill2/Margin/HBox"]
+layout_mode = 2
+texture = ExtResource("1_qeu1d")
+expand_mode = 2
+
+[node name="VBox" type="VBoxContainer" parent="Margin/VBox/Skill2/Margin/HBox"]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="Name" type="Label" parent="Margin/VBox/Skill2/Margin/HBox/VBox"]
+layout_mode = 2
+theme_override_fonts/font = ExtResource("2_qeu1d")
+theme_override_font_sizes/font_size = 24
+text = "Skill Name"
+horizontal_alignment = 1
+
+[node name="HSeparator" type="HSeparator" parent="Margin/VBox/Skill2/Margin/HBox/VBox"]
+layout_mode = 2
+
+[node name="Description" type="Label" parent="Margin/VBox/Skill2/Margin/HBox/VBox"]
+custom_minimum_size = Vector2(0, 75)
+layout_mode = 2
+size_flags_vertical = 1
+theme_override_fonts/font = ExtResource("2_nkys5")
+theme_override_font_sizes/font_size = 18
+text = "Description"
+autowrap_mode = 3
+
+[node name="Button" type="Button" parent="Margin/VBox/Skill2"]
+layout_mode = 2
+focus_mode = 0
+theme_override_styles/disabled = SubResource("StyleBoxFlat_tik38")
+theme_override_styles/hover = SubResource("StyleBoxFlat_31r4g")
+theme_override_styles/normal = SubResource("StyleBoxEmpty_ochfy")
+
+[node name="Filler3" type="Control" parent="Margin/VBox"]
+layout_mode = 2
+size_flags_vertical = 3
+
+[node name="Skill3" type="PanelContainer" parent="Margin/VBox"]
+layout_mode = 2
+mouse_filter = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_qeu1d")
+script = ExtResource("3_31r4g")
+
+[node name="Margin" type="MarginContainer" parent="Margin/VBox/Skill3"]
+layout_mode = 2
+theme_override_constants/margin_left = 20
+theme_override_constants/margin_top = 20
+theme_override_constants/margin_right = 20
+theme_override_constants/margin_bottom = 20
+
+[node name="HBox" type="HBoxContainer" parent="Margin/VBox/Skill3/Margin"]
+layout_mode = 2
+theme_override_constants/separation = 20
+
+[node name="Icon" type="TextureRect" parent="Margin/VBox/Skill3/Margin/HBox"]
+layout_mode = 2
+texture = ExtResource("1_qeu1d")
+expand_mode = 2
+
+[node name="VBox" type="VBoxContainer" parent="Margin/VBox/Skill3/Margin/HBox"]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="Name" type="Label" parent="Margin/VBox/Skill3/Margin/HBox/VBox"]
+layout_mode = 2
+theme_override_fonts/font = ExtResource("2_qeu1d")
+theme_override_font_sizes/font_size = 24
+text = "Skill Name"
+horizontal_alignment = 1
+
+[node name="HSeparator" type="HSeparator" parent="Margin/VBox/Skill3/Margin/HBox/VBox"]
+layout_mode = 2
+
+[node name="Description" type="Label" parent="Margin/VBox/Skill3/Margin/HBox/VBox"]
+custom_minimum_size = Vector2(0, 75)
+layout_mode = 2
+size_flags_vertical = 1
+theme_override_fonts/font = ExtResource("2_nkys5")
+theme_override_font_sizes/font_size = 18
+text = "Description"
+autowrap_mode = 3
+
+[node name="Button" type="Button" parent="Margin/VBox/Skill3"]
+layout_mode = 2
+focus_mode = 0
+theme_override_styles/disabled = SubResource("StyleBoxFlat_tik38")
+theme_override_styles/hover = SubResource("StyleBoxFlat_31r4g")
+theme_override_styles/normal = SubResource("StyleBoxEmpty_5nrka")
+
+[node name="Filler4" type="Control" parent="Margin/VBox"]
+layout_mode = 2
+size_flags_vertical = 3
+
+[node name="Heal" type="PanelContainer" parent="Margin/VBox"]
+layout_mode = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_qeu1d")
+
+[node name="HBoxContainer" type="HBoxContainer" parent="Margin/VBox/Heal"]
+layout_mode = 2
+alignment = 1
+
+[node name="TextureRect" type="TextureRect" parent="Margin/VBox/Heal/HBoxContainer"]
+layout_mode = 2
+texture = ExtResource("6_tik38")
+
+[node name="Label" type="Label" parent="Margin/VBox/Heal/HBoxContainer"]
+layout_mode = 2
+theme_override_fonts/font = ExtResource("2_qeu1d")
+theme_override_font_sizes/font_size = 24
+text = "Heal 80%"
+
+[node name="HealButton" type="Button" parent="Margin/VBox/Heal"]
+layout_mode = 2
+theme_override_fonts/font = ExtResource("2_qeu1d")
+theme_override_font_sizes/font_size = 24
+theme_override_styles/disabled = SubResource("StyleBoxFlat_tik38")
+theme_override_styles/hover = SubResource("StyleBoxFlat_31r4g")
+theme_override_styles/normal = SubResource("StyleBoxEmpty_2ure2")
+
+[connection signal="pressed" from="Margin/VBox/Skill1/Button" to="Margin/VBox/Skill1" method="_on_button_pressed"]
+[connection signal="pressed" from="Margin/VBox/Skill2/Button" to="Margin/VBox/Skill2" method="_on_button_pressed"]
+[connection signal="pressed" from="Margin/VBox/Skill3/Button" to="Margin/VBox/Skill3" method="_on_button_pressed"]
+[connection signal="pressed" from="Margin/VBox/Heal/HealButton" to="." method="_on_heal_button_pressed"]

@@ -1,0 +1,39 @@
+[gd_scene load_steps=7 format=3 uid="uid://c7jde81ebwtrq"]
+
+[ext_resource type="Texture2D" uid="uid://cmnbd3ybjhf5v" path="res://assets/textures/particles/blood_screen_overlay/dingbats-419.png" id="1_5xcq7"]
+[ext_resource type="Script" uid="uid://jsipdy0obbj1" path="res://src/scripts/temp_particles.gd" id="1_sc0ds"]
+
+[sub_resource type="CurveTexture" id="CurveTexture_5xcq7"]
+
+[sub_resource type="Curve" id="Curve_3xmys"]
+_data = [Vector2(0, 1), 0.0, 0.0, 0, 0, Vector2(1, 0.550562), -2.91726, 0.0, 0, 0]
+point_count = 2
+
+[sub_resource type="CurveTexture" id="CurveTexture_w78jm"]
+curve = SubResource("Curve_3xmys")
+
+[sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_5xcq7"]
+particle_flag_disable_z = true
+angle_min = -720.0
+angle_max = 720.0
+spread = 180.0
+initial_velocity_max = 258.62
+angular_velocity_min = -99.31
+angular_velocity_max = 82.76
+gravity = Vector3(0, 98, 0)
+scale_min = 0.1
+scale_max = 0.2
+scale_curve = SubResource("CurveTexture_w78jm")
+alpha_curve = SubResource("CurveTexture_5xcq7")
+
+[node name="TempParticles" type="GPUParticles2D"]
+modulate = Color(1, 0, 0, 1)
+emitting = false
+amount = 3
+texture = ExtResource("1_5xcq7")
+one_shot = true
+explosiveness = 1.0
+process_material = SubResource("ParticleProcessMaterial_5xcq7")
+script = ExtResource("1_sc0ds")
+
+[connection signal="finished" from="." to="." method="_on_finished"]

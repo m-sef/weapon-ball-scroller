@@ -1,0 +1,25 @@
+[gd_scene load_steps=3 format=3 uid="uid://dosscxjijuu64"]
+
+[ext_resource type="Script" uid="uid://dqqdxt8pinfqr" path="res://src/scripts/loop.gd" id="1_fpe6o"]
+[ext_resource type="PackedScene" uid="uid://fxjyo371ebgp" path="res://scenes/prompt_user_to_scroll.tscn" id="1_p0t4i"]
+
+[node name="Loop" type="Control"]
+custom_minimum_size = Vector2(720, 1280)
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+script = ExtResource("1_fpe6o")
+
+[node name="PromptUserToScroll" parent="." instance=ExtResource("1_p0t4i")]
+layout_mode = 1
+metadata/_edit_lock_ = true
+
+[node name="VisibleOnScreenNotifier" type="VisibleOnScreenNotifier2D" parent="."]
+position = Vector2(359.5, 639.5)
+scale = Vector2(27.95, 27.95)
+
+[connection signal="screen_entered" from="VisibleOnScreenNotifier" to="." method="_on_visible_on_screen_notifier_screen_entered"]

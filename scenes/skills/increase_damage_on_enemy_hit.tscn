@@ -1,0 +1,6 @@
+[gd_scene load_steps=2 format=3 uid="uid://nrmf7lu6104v"]
+
+[ext_resource type="Script" uid="uid://b7f01k7olabyi" path="res://src/scripts/skills/increase_damage_on_enemy_hit.gd" id="1_tovay"]
+
+[node name="IncreaseDamageOnEnemyHit" type="Node"]
+script = ExtResource("1_tovay")

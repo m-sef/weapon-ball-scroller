@@ -1,0 +1,45 @@
+[gd_scene load_steps=5 format=3 uid="uid://dg0cnn0xwgwwd"]
+
+[ext_resource type="Script" uid="uid://d30d0vk8d4hnh" path="res://src/scripts/main.gd" id="1_0wfyh"]
+[ext_resource type="PackedScene" uid="uid://dmhmiepongaia" path="res://scenes/select_class.tscn" id="2_jyhfs"]
+[ext_resource type="PackedScene" uid="uid://fxjyo371ebgp" path="res://scenes/prompt_user_to_scroll.tscn" id="2_sugp2"]
+[ext_resource type="PackedScene" uid="uid://67ugd26xsjn1" path="res://scenes/sub_viewport.tscn" id="4_jyhfs"]
+
+[node name="Control" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_0wfyh")
+
+[node name="Scroll" type="ScrollContainer" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+vertical_scroll_mode = 3
+
+[node name="VBox" type="VBoxContainer" parent="Scroll"]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+theme_override_constants/separation = 0
+
+[node name="PromptUserToScroll" parent="Scroll/VBox" instance=ExtResource("2_sugp2")]
+layout_mode = 2
+
+[node name="SelectClass" parent="Scroll/VBox" instance=ExtResource("2_jyhfs")]
+layout_mode = 2
+
+[node name="SubViewport" parent="Scroll/VBox" instance=ExtResource("4_jyhfs")]
+layout_mode = 2
+
+[node name="SnapTimer" type="Timer" parent="."]
+wait_time = 0.1
+one_shot = true
+
+[connection signal="timeout" from="SnapTimer" to="." method="_on_snap_timer_timeout"]

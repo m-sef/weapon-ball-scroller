@@ -1,0 +1,107 @@
+[gd_scene load_steps=18 format=3 uid="uid://d0rr2reiljl6o"]
+
+[ext_resource type="Script" uid="uid://dw77otsk2krit" path="res://src/classes/ball.gd" id="1_vhxly"]
+[ext_resource type="AudioStream" uid="uid://bfuamdhcg7fdj" path="res://assets/audio/pickupCoin (1).wav" id="2_qxogh"]
+[ext_resource type="AudioStream" uid="uid://vem61c2utwtr" path="res://assets/audio/hitHurt.wav" id="3_h0jhk"]
+[ext_resource type="Shader" uid="uid://1lflrt83ltx4" path="res://src/shaders/smear.gdshader" id="4_ujiv7"]
+[ext_resource type="Texture2D" uid="uid://bxmc7oojrwgvm" path="res://assets/textures/ball/ball_progress.png" id="5_7o6wf"]
+[ext_resource type="Texture2D" uid="uid://dsl6waxioqb1o" path="res://assets/textures/ball/ball_outline.png" id="6_65qun"]
+[ext_resource type="FontFile" uid="uid://c1gesdsuyq2vg" path="res://assets/fonts/Asul-Regular.ttf" id="7_5bidv"]
+
+[sub_resource type="PhysicsMaterial" id="PhysicsMaterial_w7c3h"]
+friction = 0.0
+bounce = 1.0
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_w7c3h"]
+radius = 32.0
+
+[sub_resource type="FastNoiseLite" id="FastNoiseLite_v8l5b"]
+
+[sub_resource type="NoiseTexture2D" id="NoiseTexture2D_iijjg"]
+noise = SubResource("FastNoiseLite_v8l5b")
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_fwo8l"]
+shader = ExtResource("4_ujiv7")
+shader_parameter/noise = SubResource("NoiseTexture2D_iijjg")
+shader_parameter/frames_per_second = 12.0
+shader_parameter/smear_intensity = 1.0
+shader_parameter/squish_intensity = 0.025
+shader_parameter/stretch_intensity = 0.025
+
+[sub_resource type="QuadMesh" id="QuadMesh_fwo8l"]
+size = Vector2(64, 64)
+subdivide_width = 32
+subdivide_depth = 32
+
+[sub_resource type="FastNoiseLite" id="FastNoiseLite_fwo8l"]
+
+[sub_resource type="NoiseTexture2D" id="NoiseTexture2D_v8l5b"]
+noise = SubResource("FastNoiseLite_fwo8l")
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_v8l5b"]
+shader = ExtResource("4_ujiv7")
+shader_parameter/noise = SubResource("NoiseTexture2D_v8l5b")
+shader_parameter/frames_per_second = 12.0
+shader_parameter/smear_intensity = 1.0
+shader_parameter/squish_intensity = 0.025
+shader_parameter/stretch_intensity = 0.025
+
+[sub_resource type="QuadMesh" id="QuadMesh_iijjg"]
+size = Vector2(64, 64)
+subdivide_width = 32
+subdivide_depth = 32
+
+[node name="EnemyBall" type="RigidBody2D"]
+physics_material_override = SubResource("PhysicsMaterial_w7c3h")
+lock_rotation = true
+continuous_cd = 1
+contact_monitor = true
+max_contacts_reported = 1
+linear_damp_mode = 1
+angular_damp_mode = 1
+script = ExtResource("1_vhxly")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+visible = false
+shape = SubResource("CircleShape2D_w7c3h")
+
+[node name="StunTimer" type="Timer" parent="."]
+wait_time = 0.2
+one_shot = true
+
+[node name="CollideSound" type="AudioStreamPlayer" parent="."]
+stream = ExtResource("2_qxogh")
+
+[node name="HurtSound" type="AudioStreamPlayer" parent="."]
+stream = ExtResource("3_h0jhk")
+
+[node name="BodyMesh" type="MeshInstance2D" parent="."]
+material = SubResource("ShaderMaterial_fwo8l")
+instance_shader_parameters/color = Color(1, 0, 0, 1)
+instance_shader_parameters/current_position = Vector2(40, 0)
+instance_shader_parameters/fill = 5.0
+mesh = SubResource("QuadMesh_fwo8l")
+texture = ExtResource("5_7o6wf")
+
+[node name="OutlineMesh" type="MeshInstance2D" parent="."]
+material = SubResource("ShaderMaterial_v8l5b")
+instance_shader_parameters/current_position = Vector2(40, 0)
+instance_shader_parameters/fill = 10.0
+instance_shader_parameters/is_outline = true
+mesh = SubResource("QuadMesh_iijjg")
+texture = ExtResource("6_65qun")
+
+[node name="Label" type="Label" parent="."]
+offset_left = -39.0
+offset_top = -39.0
+offset_right = 39.0
+offset_bottom = 39.0
+theme_override_constants/outline_size = 4
+theme_override_fonts/font = ExtResource("7_5bidv")
+theme_override_font_sizes/font_size = 22
+text = "100.0"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[connection signal="body_entered" from="." to="." method="_on_body_entered"]
+[connection signal="timeout" from="StunTimer" to="." method="_on_stun_timer_timeout"]

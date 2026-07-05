@@ -1,0 +1,6 @@
+[gd_scene load_steps=2 format=3 uid="uid://dingngc2yekl2"]
+
+[ext_resource type="Script" uid="uid://dik0rk1p4b0em" path="res://src/scripts/skills/restore_hit_points_on_top_boundary_hit.gd" id="1_ddvym"]
+
+[node name="RestoreHitPointsOnTopBoundaryHit" type="Node"]
+script = ExtResource("1_ddvym")

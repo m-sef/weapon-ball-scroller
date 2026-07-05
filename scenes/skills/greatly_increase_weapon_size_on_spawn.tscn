@@ -1,0 +1,6 @@
+[gd_scene load_steps=2 format=3 uid="uid://0q378ospu77i"]
+
+[ext_resource type="Script" uid="uid://bmqhdchfpv2uw" path="res://src/scripts/skills/greatly_increase_weapon_size_on_spawn.gd" id="1_1x0cj"]
+
+[node name="GreatlyIncreaseWeaponSizeOnSpawn" type="Node"]
+script = ExtResource("1_1x0cj")

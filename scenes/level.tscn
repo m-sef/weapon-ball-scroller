@@ -1,0 +1,278 @@
+[gd_scene format=3 uid="uid://chqabx0t4fxgc"]
+
+[ext_resource type="PackedScene" uid="uid://bg5jswhcag1a8" path="res://scenes/ball.tscn" id="1_2q6dc"]
+[ext_resource type="Script" uid="uid://bycpadn5c2o22" path="res://src/classes/level.gd" id="1_mx8sn"]
+[ext_resource type="Texture2D" uid="uid://btvspss1bxi5e" path="res://assets/textures/checkerboard_background.png" id="2_olg7q"]
+[ext_resource type="Shader" uid="uid://d1ho1cy5gne2w" path="res://src/shaders/scroll.gdshader" id="2_t1rx8"]
+[ext_resource type="PackedScene" uid="uid://ccggark12pe3b" path="res://scenes/enemy_ball.tscn" id="3_8c41q"]
+[ext_resource type="Texture2D" uid="uid://cospcavjof80u" path="res://assets/textures/background.png" id="3_w8frs"]
+[ext_resource type="PackedScene" uid="uid://bjb8atiyb1jk5" path="res://scenes/skills/initial_sharpening.tscn" id="4_b121j"]
+[ext_resource type="PackedScene" uid="uid://dybvsls7a8au4" path="res://scenes/skills/increase_max_hit_points_on_spawn.tscn" id="5_2r41h"]
+[ext_resource type="Texture2D" uid="uid://e471b8j13nyg" path="res://assets/textures/icons/navigation_s.png" id="5_ppgk2"]
+[ext_resource type="FontFile" uid="uid://bt2x26iipbuoe" path="res://assets/fonts/Asul-Bold.ttf" id="7_klq6b"]
+[ext_resource type="FontFile" uid="uid://c1gesdsuyq2vg" path="res://assets/fonts/Asul-Regular.ttf" id="8_b121j"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_8iemx"]
+shader = ExtResource("2_t1rx8")
+shader_parameter/motion = Vector2(33, 33)
+shader_parameter/scale = 1.0
+shader_parameter/offset = Vector2(0, 0)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_w8frs"]
+size = Vector2(80, 1280)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_w7c3h"]
+size = Vector2(720, 160)
+
+[sub_resource type="StyleBoxLine" id="StyleBoxLine_b121j"]
+color = Color(1, 0, 0, 1)
+
+[sub_resource type="StyleBoxLine" id="StyleBoxLine_8c41q"]
+
+[sub_resource type="StyleBoxLine" id="StyleBoxLine_olg7q"]
+color = Color(0, 0, 1, 1)
+
+[node name="CombatLevel" type="Node2D" unique_id=1995300562]
+script = ExtResource("1_mx8sn")
+
+[node name="Background" type="TextureRect" parent="." unique_id=2114806108]
+material = SubResource("ShaderMaterial_8iemx")
+offset_right = 720.0
+offset_bottom = 1280.0
+texture = ExtResource("2_olg7q")
+stretch_mode = 1
+
+[node name="BackgroundBorder" type="TextureRect" parent="." unique_id=1861877604]
+offset_right = 720.0
+offset_bottom = 1280.0
+mouse_filter = 2
+texture = ExtResource("3_w8frs")
+
+[node name="Camera2D" type="Camera2D" parent="." unique_id=1433814766]
+position = Vector2(360, 640)
+
+[node name="EnemyBall" parent="." unique_id=55201676 instance=ExtResource("3_8c41q")]
+position = Vector2(491, 619)
+
+[node name="IncreaseMaxHitPointsOnSpawn" parent="EnemyBall" unique_id=965882772 instance=ExtResource("5_2r41h")]
+
+[node name="PlayerBall" parent="." unique_id=644149240 instance=ExtResource("1_2q6dc")]
+position = Vector2(215, 617)
+metadata/_edit_group_ = true
+
+[node name="InitialSharpening" parent="PlayerBall" unique_id=1543240666 instance=ExtResource("4_b121j")]
+
+[node name="IncreaseMaxHitPointsOnSpawn" parent="PlayerBall" unique_id=1763336243 instance=ExtResource("5_2r41h")]
+
+[node name="IncreaseMaxHitPointsOnSpawn2" parent="PlayerBall" unique_id=1642957841 instance=ExtResource("5_2r41h")]
+
+[node name="NavigationS" type="Sprite2D" parent="PlayerBall" unique_id=2007826317]
+modulate = Color(1, 0, 0, 0.196078)
+position = Vector2(0, -50)
+texture = ExtResource("5_ppgk2")
+
+[node name="RightBoundary" type="StaticBody2D" parent="." unique_id=1056597943]
+metadata/_edit_lock_ = true
+
+[node name="Right" type="CollisionShape2D" parent="RightBoundary" unique_id=581932437]
+position = Vector2(680, 640)
+shape = SubResource("RectangleShape2D_w8frs")
+metadata/_edit_lock_ = true
+
+[node name="TopBoundary" type="StaticBody2D" parent="." unique_id=414549781]
+
+[node name="Top" type="CollisionShape2D" parent="TopBoundary" unique_id=278908999]
+position = Vector2(360, 280)
+shape = SubResource("RectangleShape2D_w7c3h")
+metadata/_edit_lock_ = true
+
+[node name="BottomBoundary" type="StaticBody2D" parent="." unique_id=1646565095]
+
+[node name="Bottom" type="CollisionShape2D" parent="BottomBoundary" unique_id=484069486]
+position = Vector2(360, 1000)
+shape = SubResource("RectangleShape2D_w7c3h")
+metadata/_edit_lock_ = true
+
+[node name="LeftBoundary" type="StaticBody2D" parent="." unique_id=1639038862]
+
+[node name="Left" type="CollisionShape2D" parent="LeftBoundary" unique_id=1679593311]
+position = Vector2(40, 640)
+shape = SubResource("RectangleShape2D_w8frs")
+metadata/_edit_lock_ = true
+
+[node name="UI" type="Control" parent="." unique_id=1995410155]
+custom_minimum_size = Vector2(720, 1280)
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_right = 720.0
+offset_bottom = 1280.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="Margin" type="MarginContainer" parent="UI" unique_id=1284364582]
+custom_minimum_size = Vector2(720, 1280)
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/margin_left = 80
+theme_override_constants/margin_top = 150
+theme_override_constants/margin_right = 80
+
+[node name="VBox" type="VBoxContainer" parent="UI/Margin" unique_id=29080105]
+layout_mode = 2
+
+[node name="HBox" type="HBoxContainer" parent="UI/Margin/VBox" unique_id=598616745]
+layout_mode = 2
+
+[node name="PlayerStatsDisplay" type="VBoxContainer" parent="UI/Margin/VBox/HBox" unique_id=601309124]
+layout_mode = 2
+
+[node name="Name" type="Label" parent="UI/Margin/VBox/HBox/PlayerStatsDisplay" unique_id=1118199878]
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 0, 0, 1)
+theme_override_fonts/font = ExtResource("7_klq6b")
+theme_override_font_sizes/font_size = 30
+text = "Player"
+horizontal_alignment = 1
+
+[node name="HSeparator" type="HSeparator" parent="UI/Margin/VBox/HBox/PlayerStatsDisplay" unique_id=742698579]
+layout_mode = 2
+
+[node name="Label" type="Label" parent="UI/Margin/VBox/HBox/PlayerStatsDisplay" unique_id=823371544]
+layout_mode = 2
+theme_override_fonts/font = ExtResource("8_b121j")
+theme_override_font_sizes/font_size = 24
+text = "Speed:
+Spin Speed: 
+Damage:
+Skills:"
+
+[node name="Filler" type="Control" parent="UI/Margin/VBox/HBox" unique_id=1470079299]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="EnemyStatsDisplay" type="VBoxContainer" parent="UI/Margin/VBox/HBox" unique_id=1397531660]
+layout_mode = 2
+
+[node name="Name" type="Label" parent="UI/Margin/VBox/HBox/EnemyStatsDisplay" unique_id=107015779]
+layout_mode = 2
+theme_override_colors/font_color = Color(0, 0, 1, 1)
+theme_override_fonts/font = ExtResource("7_klq6b")
+theme_override_font_sizes/font_size = 30
+text = "Enemy"
+horizontal_alignment = 1
+
+[node name="HSeparator" type="HSeparator" parent="UI/Margin/VBox/HBox/EnemyStatsDisplay" unique_id=1335110132]
+layout_mode = 2
+
+[node name="Label" type="Label" parent="UI/Margin/VBox/HBox/EnemyStatsDisplay" unique_id=557982817]
+layout_mode = 2
+theme_override_fonts/font = ExtResource("8_b121j")
+theme_override_font_sizes/font_size = 24
+text = "Speed:
+Spin Speed: 
+Damage:"
+
+[node name="Margin2" type="MarginContainer" parent="UI" unique_id=2115426324]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/margin_left = 200
+theme_override_constants/margin_top = 360
+theme_override_constants/margin_right = 200
+theme_override_constants/margin_bottom = 360
+
+[node name="Box" type="BoxContainer" parent="UI/Margin2" unique_id=860082124]
+layout_mode = 2
+alignment = 1
+vertical = true
+
+[node name="VictoryDisplay" type="VBoxContainer" parent="UI/Margin2/Box" unique_id=575736769]
+visible = false
+layout_mode = 2
+
+[node name="Label" type="Label" parent="UI/Margin2/Box/VictoryDisplay" unique_id=1697626931]
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 0, 0, 1)
+theme_override_constants/outline_size = 6
+theme_override_fonts/font = ExtResource("7_klq6b")
+theme_override_font_sizes/font_size = 50
+text = "Victory"
+horizontal_alignment = 1
+
+[node name="HSeparator" type="HSeparator" parent="UI/Margin2/Box/VictoryDisplay" unique_id=1460688126]
+layout_mode = 2
+theme_override_styles/separator = SubResource("StyleBoxLine_b121j")
+
+[node name="Label2" type="Label" parent="UI/Margin2/Box/VictoryDisplay" unique_id=1097239906]
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 0, 0, 1)
+theme_override_constants/outline_size = 4
+theme_override_fonts/font = ExtResource("8_b121j")
+theme_override_font_sizes/font_size = 24
+text = "Scroll To Continue"
+horizontal_alignment = 1
+
+[node name="DrawDisplay" type="VBoxContainer" parent="UI/Margin2/Box" unique_id=1596715242]
+visible = false
+layout_mode = 2
+
+[node name="Label" type="Label" parent="UI/Margin2/Box/DrawDisplay" unique_id=657739533]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.2, 0.2, 0.2, 1)
+theme_override_constants/outline_size = 6
+theme_override_fonts/font = ExtResource("7_klq6b")
+theme_override_font_sizes/font_size = 50
+text = "Draw"
+horizontal_alignment = 1
+
+[node name="HSeparator" type="HSeparator" parent="UI/Margin2/Box/DrawDisplay" unique_id=1620423032]
+layout_mode = 2
+theme_override_styles/separator = SubResource("StyleBoxLine_8c41q")
+
+[node name="Label3" type="Label" parent="UI/Margin2/Box/DrawDisplay" unique_id=49735570]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.2, 0.2, 0.2, 1)
+theme_override_constants/outline_size = 4
+theme_override_fonts/font = ExtResource("7_klq6b")
+theme_override_font_sizes/font_size = 24
+text = "Very Tragic...
+Scroll to Continue"
+horizontal_alignment = 1
+autowrap_mode = 3
+
+[node name="DefeatDisplay" type="VBoxContainer" parent="UI/Margin2/Box" unique_id=935376212]
+visible = false
+layout_mode = 2
+
+[node name="Label" type="Label" parent="UI/Margin2/Box/DefeatDisplay" unique_id=553007240]
+layout_mode = 2
+theme_override_colors/font_color = Color(0, 0, 1, 1)
+theme_override_constants/outline_size = 6
+theme_override_fonts/font = ExtResource("7_klq6b")
+theme_override_font_sizes/font_size = 50
+text = "Defeat"
+horizontal_alignment = 1
+
+[node name="HSeparator" type="HSeparator" parent="UI/Margin2/Box/DefeatDisplay" unique_id=1040388688]
+layout_mode = 2
+theme_override_styles/separator = SubResource("StyleBoxLine_olg7q")
+
+[node name="Label2" type="Label" parent="UI/Margin2/Box/DefeatDisplay" unique_id=783205283]
+layout_mode = 2
+theme_override_colors/font_color = Color(0, 0, 1, 1)
+theme_override_constants/outline_size = 6
+theme_override_fonts/font = ExtResource("7_klq6b")
+theme_override_font_sizes/font_size = 24
+text = "Scroll to Continue"
+horizontal_alignment = 1
+autowrap_mode = 3

@@ -1,0 +1,24 @@
+[remap]
+
+importer="wav"
+type="AudioStreamWAV"
+uid="uid://bfuamdhcg7fdj"
+path="res://.godot/imported/pickupCoin (1).wav-99b1e137f594463255d37f52f6d4143f.sample"
+
+[deps]
+
+source_file="res://assets/audio/pickupCoin (1).wav"
+dest_files=["res://.godot/imported/pickupCoin (1).wav-99b1e137f594463255d37f52f6d4143f.sample"]
+
+[params]
+
+force/8_bit=false
+force/mono=false
+force/max_rate=false
+force/max_rate_hz=44100
+edit/trim=false
+edit/normalize=false
+edit/loop_mode=0
+edit/loop_begin=0
+edit/loop_end=-1
+compress/mode=2

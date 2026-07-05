@@ -1,0 +1,6 @@
+[gd_scene load_steps=2 format=3 uid="uid://bjb8atiyb1jk5"]
+
+[ext_resource type="Script" uid="uid://dwf5f5f8lgfo6" path="res://src/scripts/skills/initial_sharpening.gd" id="1_nugdc"]
+
+[node name="InitialSharpening" type="Node"]
+script = ExtResource("1_nugdc")

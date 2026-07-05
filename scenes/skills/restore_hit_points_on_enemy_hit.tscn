@@ -1,0 +1,6 @@
+[gd_scene load_steps=2 format=3 uid="uid://cb4sdlo3knp1s"]
+
+[ext_resource type="Script" uid="uid://ssg70hmv5iqs" path="res://src/scripts/skills/restore_hit_points_on_enemy_hit.gd" id="1_si0a7"]
+
+[node name="RestoreHitPointsOnEnemyHit" type="Node"]
+script = ExtResource("1_si0a7")

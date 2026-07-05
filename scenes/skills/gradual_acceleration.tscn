@@ -1,0 +1,11 @@
+[gd_scene load_steps=2 format=3 uid="uid://b5kyvxors6x3s"]
+
+[ext_resource type="Script" uid="uid://b7chfavlgapnx" path="res://src/scripts/skills/gradual_acceleration.gd" id="1_sju7q"]
+
+[node name="GradualAcceleration" type="Node"]
+script = ExtResource("1_sju7q")
+
+[node name="Timer" type="Timer" parent="."]
+autostart = true
+
+[connection signal="timeout" from="Timer" to="." method="_on_timer_timeout"]

@@ -1,0 +1,6 @@
+[gd_scene load_steps=2 format=3 uid="uid://cm2qpandb2i0j"]
+
+[ext_resource type="Script" uid="uid://dpeqxtuehjdds" path="res://src/scripts/skills/downwards_velocity_on_hurt.gd" id="1_ph1b7"]
+
+[node name="DownwardsVelocityOnHurt" type="Node"]
+script = ExtResource("1_ph1b7")

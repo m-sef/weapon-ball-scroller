@@ -1,0 +1,6 @@
+[gd_scene load_steps=2 format=3 uid="uid://ij7efojdqnq2"]
+
+[ext_resource type="Script" uid="uid://b1f31hecxpv05" path="res://src/scripts/skills/increase_spin_speed_on_parry.gd" id="1_eslu2"]
+
+[node name="IncreaseSpinSpeedOnParry" type="Node"]
+script = ExtResource("1_eslu2")

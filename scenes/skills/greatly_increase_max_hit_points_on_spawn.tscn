@@ -1,0 +1,6 @@
+[gd_scene load_steps=2 format=3 uid="uid://ci3em1iv0twdy"]
+
+[ext_resource type="Script" uid="uid://0tehuhq2u747" path="res://src/scripts/skills/greatly_increase_max_hit_points_on_spawn.gd" id="1_r1cm2"]
+
+[node name="GreatlyIncreaseMaxHitPointsOnSpawn" type="Node"]
+script = ExtResource("1_r1cm2")

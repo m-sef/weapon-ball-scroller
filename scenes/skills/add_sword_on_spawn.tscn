@@ -1,0 +1,6 @@
+[gd_scene load_steps=2 format=3 uid="uid://dipjpv7xfvwom"]
+
+[ext_resource type="Script" uid="uid://djfk3m5y3yrwf" path="res://src/scripts/skills/add_sword_on_spawn.gd" id="1_81k1e"]
+
+[node name="AddSwordOnSpawn" type="Node"]
+script = ExtResource("1_81k1e")

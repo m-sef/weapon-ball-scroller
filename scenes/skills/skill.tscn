@@ -1,0 +1,6 @@
+[gd_scene load_steps=2 format=3 uid="uid://c5qmak8ovbc83"]
+
+[ext_resource type="Script" uid="uid://ifp6op044lxb" path="res://src/classes/skill.gd" id="1_nhdbg"]
+
+[node name="Skill" type="Node"]
+script = ExtResource("1_nhdbg")

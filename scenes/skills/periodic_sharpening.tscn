@@ -1,0 +1,11 @@
+[gd_scene load_steps=2 format=3 uid="uid://u4k8r6vltstg"]
+
+[ext_resource type="Script" uid="uid://bwp81osqqc1sa" path="res://src/scripts/skills/periodic_sharpening.gd" id="1_3mrxe"]
+
+[node name="PeriodicSharpening" type="Node"]
+script = ExtResource("1_3mrxe")
+
+[node name="Timer" type="Timer" parent="."]
+autostart = true
+
+[connection signal="timeout" from="Timer" to="." method="_on_timer_timeout"]

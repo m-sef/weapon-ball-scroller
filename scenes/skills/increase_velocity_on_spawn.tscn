@@ -1,0 +1,6 @@
+[gd_scene load_steps=2 format=3 uid="uid://ckwleqr84vmjd"]
+
+[ext_resource type="Script" uid="uid://cl3esxkgidojy" path="res://src/scripts/skills/increase_velocity_on_spawn.gd" id="1_uorfw"]
+
+[node name="IncreaseVelocityOnSpawn" type="Node"]
+script = ExtResource("1_uorfw")
