@@ -1,10 +1,10 @@
-[gd_scene load_steps=18 format=3 uid="uid://bg5jswhcag1a8"]
+[gd_scene format=3 uid="uid://bg5jswhcag1a8"]
 
 [ext_resource type="Script" uid="uid://dw77otsk2krit" path="res://src/classes/ball.gd" id="1_f7cbr"]
-[ext_resource type="AudioStream" uid="uid://bfuamdhcg7fdj" path="res://assets/audio/pickupCoin (1).wav" id="4_4dx81"]
+[ext_resource type="AudioStream" uid="uid://bfuamdhcg7fdj" path="res://assets/audio/ball_collide.wav" id="4_4dx81"]
 [ext_resource type="Texture2D" uid="uid://dsl6waxioqb1o" path="res://assets/textures/ball/ball_outline.png" id="4_eew57"]
 [ext_resource type="FontFile" uid="uid://c1gesdsuyq2vg" path="res://assets/fonts/Asul-Regular.ttf" id="4_jj7gd"]
-[ext_resource type="AudioStream" uid="uid://vem61c2utwtr" path="res://assets/audio/hitHurt.wav" id="5_eew57"]
+[ext_resource type="AudioStream" uid="uid://vem61c2utwtr" path="res://assets/audio/ball_hurt.wav" id="5_eew57"]
 [ext_resource type="Texture2D" uid="uid://bxmc7oojrwgvm" path="res://assets/textures/ball/ball_progress.png" id="5_jj7gd"]
 [ext_resource type="Shader" uid="uid://1lflrt83ltx4" path="res://src/shaders/smear.gdshader" id="7_fwo8l"]
 
@@ -51,7 +51,7 @@ size = Vector2(64, 64)
 subdivide_width = 32
 subdivide_depth = 32
 
-[node name="PlayerBall" type="RigidBody2D"]
+[node name="PlayerBall" type="RigidBody2D" unique_id=1841892023]
 physics_material_override = SubResource("PhysicsMaterial_w7c3h")
 lock_rotation = true
 continuous_cd = 1
@@ -61,21 +61,21 @@ linear_damp_mode = 1
 angular_damp_mode = 1
 script = ExtResource("1_f7cbr")
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1801721440]
 visible = false
 shape = SubResource("CircleShape2D_w7c3h")
 
-[node name="StunTimer" type="Timer" parent="."]
+[node name="StunTimer" type="Timer" parent="." unique_id=528931487]
 wait_time = 0.2
 one_shot = true
 
-[node name="CollideSound" type="AudioStreamPlayer" parent="."]
+[node name="CollideSound" type="AudioStreamPlayer" parent="." unique_id=73988512]
 stream = ExtResource("4_4dx81")
 
-[node name="HurtSound" type="AudioStreamPlayer" parent="."]
+[node name="HurtSound" type="AudioStreamPlayer" parent="." unique_id=733796441]
 stream = ExtResource("5_eew57")
 
-[node name="BodyMesh" type="MeshInstance2D" parent="."]
+[node name="BodyMesh" type="MeshInstance2D" parent="." unique_id=135463234]
 material = SubResource("ShaderMaterial_fwo8l")
 instance_shader_parameters/color = Color(1, 0, 0, 1)
 instance_shader_parameters/current_position = Vector2(40, 0)
@@ -83,7 +83,7 @@ instance_shader_parameters/fill = 5.0
 mesh = SubResource("QuadMesh_fwo8l")
 texture = ExtResource("5_jj7gd")
 
-[node name="OutlineMesh" type="MeshInstance2D" parent="."]
+[node name="OutlineMesh" type="MeshInstance2D" parent="." unique_id=668194786]
 material = SubResource("ShaderMaterial_v8l5b")
 instance_shader_parameters/current_position = Vector2(40, 0)
 instance_shader_parameters/fill = 10.0
@@ -91,7 +91,7 @@ instance_shader_parameters/is_outline = true
 mesh = SubResource("QuadMesh_iijjg")
 texture = ExtResource("4_eew57")
 
-[node name="Label" type="Label" parent="."]
+[node name="Label" type="Label" parent="." unique_id=587592573]
 offset_left = -39.0
 offset_top = -39.0
 offset_right = 39.0

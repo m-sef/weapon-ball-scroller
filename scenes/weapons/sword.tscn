@@ -1,7 +1,7 @@
-[gd_scene load_steps=7 format=3 uid="uid://gaf2wy6t23qt"]
+[gd_scene format=3 uid="uid://gaf2wy6t23qt"]
 
 [ext_resource type="Script" uid="uid://b7fyq04vnh3ym" path="res://src/classes/weapon.gd" id="1_gwb47"]
-[ext_resource type="AudioStream" uid="uid://dn0ac2egn0mcy" path="res://assets/audio/parry.wav" id="2_11jj1"]
+[ext_resource type="AudioStream" uid="uid://dn0ac2egn0mcy" path="res://assets/audio/ball_parry.wav" id="2_11jj1"]
 [ext_resource type="Texture2D" uid="uid://dcmko1kc5m6mb" path="res://assets/textures/weapons/sword.png" id="3_dx2j5"]
 [ext_resource type="Script" uid="uid://cuyrmmdduvx1f" path="res://src/scripts/bad_design_decision_hit_box.gd" id="4_xs7jb"]
 
@@ -12,30 +12,30 @@ radius = 32.0
 radius = 16.0
 height = 66.0
 
-[node name="Pivot" type="Node2D"]
+[node name="Pivot" type="Node2D" unique_id=448368574]
 script = ExtResource("1_gwb47")
 
-[node name="Reference" type="CollisionShape2D" parent="."]
+[node name="Reference" type="CollisionShape2D" parent="." unique_id=1660131131]
 shape = SubResource("CircleShape2D_ej6i0")
 disabled = true
 metadata/_edit_lock_ = true
 
-[node name="ParrySound" type="AudioStreamPlayer" parent="."]
+[node name="ParrySound" type="AudioStreamPlayer" parent="." unique_id=2097910721]
 stream = ExtResource("2_11jj1")
 
-[node name="Sword" type="Node2D" parent="."]
+[node name="Sword" type="Node2D" parent="." unique_id=24747454]
 position = Vector2(65, 0)
 
-[node name="Sprite" type="Sprite2D" parent="Sword"]
+[node name="Sprite" type="Sprite2D" parent="Sword" unique_id=1929511927]
 rotation = 2.35619
 texture = ExtResource("3_dx2j5")
 
-[node name="HitBox" type="Area2D" parent="Sword" node_paths=PackedStringArray("weapon")]
+[node name="HitBox" type="Area2D" parent="Sword" unique_id=1910028640 node_paths=PackedStringArray("weapon")]
 script = ExtResource("4_xs7jb")
 weapon = NodePath("../..")
 metadata/_edit_group_ = true
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="Sword/HitBox"]
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Sword/HitBox" unique_id=755418234]
 rotation = -1.5708
 shape = SubResource("CapsuleShape2D_ycbs3")
 

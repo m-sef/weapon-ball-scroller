@@ -1,8 +1,8 @@
 [gd_scene format=3 uid="uid://d0rr2reiljl6o"]
 
 [ext_resource type="Script" uid="uid://dw77otsk2krit" path="res://src/classes/ball.gd" id="1_vhxly"]
-[ext_resource type="AudioStream" uid="uid://bfuamdhcg7fdj" path="res://assets/audio/pickupCoin (1).wav" id="2_qxogh"]
-[ext_resource type="AudioStream" uid="uid://vem61c2utwtr" path="res://assets/audio/hitHurt.wav" id="3_h0jhk"]
+[ext_resource type="AudioStream" uid="uid://bfuamdhcg7fdj" path="res://assets/audio/ball_collide.wav" id="2_qxogh"]
+[ext_resource type="AudioStream" uid="uid://vem61c2utwtr" path="res://assets/audio/ball_hurt.wav" id="3_h0jhk"]
 [ext_resource type="Shader" uid="uid://1lflrt83ltx4" path="res://src/shaders/smear.gdshader" id="4_ujiv7"]
 [ext_resource type="Texture2D" uid="uid://bxmc7oojrwgvm" path="res://assets/textures/ball/ball_progress.png" id="5_7o6wf"]
 [ext_resource type="Texture2D" uid="uid://dsl6waxioqb1o" path="res://assets/textures/ball/ball_outline.png" id="6_65qun"]
